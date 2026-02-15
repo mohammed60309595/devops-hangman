@@ -6,6 +6,7 @@ const defaultWords = [
 ];
 
 const WORD_BANK_STORAGE_KEY = 'devopsWords';
+const THEME_STORAGE_KEY = 'themePreference';
 
 let gameState = {
     player1: { name: '', score: 0 },
@@ -24,14 +25,30 @@ let wordBank = [];
 document.addEventListener('DOMContentLoaded', function() {
     loadWordBank();
     generateKeyboard();
+    loadTheme();
 });
 
 function toggleTheme() {
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    const nextTheme = isDarkMode ? 'light' : 'dark';
+
+    applyTheme(nextTheme);
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+}
+
+function loadTheme() {
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    applyTheme(storedTheme === 'dark' ? 'dark' : 'light');
+}
+
+function applyTheme(theme) {
     const themeIcon = document.querySelector('.theme-icon');
-    
-    if (themeIcon.textContent === '🌙') {
+
+    if (theme === 'dark') {
+        document.body.classList.add('dark-mode');
         themeIcon.textContent = '☀️';
     } else {
+        document.body.classList.remove('dark-mode');
         themeIcon.textContent = '🌙';
     }
 }
