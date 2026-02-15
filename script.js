@@ -233,6 +233,11 @@ function guessLetter(letter) {
     if (gameState.guessedLetters.includes(letter)) {
         return;
     }
+
+    const button = document.getElementById('key-' + letter);
+    if (button) {
+        button.disabled = true;
+    }
     
     gameState.guessedLetters.push(letter);
     
@@ -271,23 +276,21 @@ function updateWrongLetters() {
     if (wrong.length === 0) {
         wrongLettersDiv.textContent = 'None yet';
     } else {
-        wrongLettersDiv.textContent = gameState.guessedLetters.join(', ');
+        wrongLettersDiv.textContent = wrong.join(', ');
     }
 }
 
 function updateLives() {
-    const livesLeft = gameState.maxWrong - gameState.wrongGuesses + 1;
+    const livesLeft = gameState.maxWrong - gameState.wrongGuesses;
     document.getElementById('livesLeft').textContent = livesLeft;
 }
 
 function updateHangman() {
     const parts = ['head', 'body', 'leftArm', 'rightArm', 'leftLeg', 'rightLeg'];
-    
-    const wrongOrder = ['head', 'leftArm', 'rightArm', 'body', 'leftLeg', 'rightLeg'];
     const partIndex = gameState.wrongGuesses - 1;
-    
-    if (partIndex >= 0 && partIndex < wrongOrder.length) {
-        const partToShow = wrongOrder[partIndex];
+
+    if (partIndex >= 0 && partIndex < parts.length) {
+        const partToShow = parts[partIndex];
         document.getElementById(partToShow).style.display = 'block';
     }
 }
