@@ -91,9 +91,28 @@ function displayWordBank() {
     });
 }
 
+function isValidWord(word) {
+    return /^[A-Z]+$/.test(word);
+}
+
 function addWord() {
     const input = document.getElementById('newWord');
     const word = input.value.trim().toUpperCase();
+
+    if (!word) {
+        alert('Word cannot be empty.');
+        return;
+    }
+
+    if (!isValidWord(word)) {
+        alert('Words must contain only letters A-Z.');
+        return;
+    }
+
+    if (wordBank.includes(word)) {
+        alert('That word already exists in the bank.');
+        return;
+    }
 
     wordBank.push(word);
     input.value = '';
@@ -103,15 +122,34 @@ function addWord() {
 
 function editWord(index) {
     const newWord = prompt('Edit word:', wordBank[index]);
-    if (newWord) {
-        wordBank.splice(index, 1);
-        saveWordBank();
-        displayWordBank();
+    if (newWord === null) {
+        return;
     }
+
+    const updatedWord = newWord.trim().toUpperCase();
+    if (!updatedWord) {
+        alert('Word cannot be empty.');
+        return;
+    }
+
+    if (!isValidWord(updatedWord)) {
+        alert('Words must contain only letters A-Z.');
+        return;
+    }
+
+    if (wordBank.includes(updatedWord) && wordBank[index] !== updatedWord) {
+        alert('That word already exists in the bank.');
+        return;
+    }
+
+    wordBank[index] = updatedWord;
+    saveWordBank();
+    displayWordBank();
 }
 
 function deleteWord(index) {
     if (confirm('Are you sure you want to delete this word?')) {
+        wordBank.splice(index, 1);
         saveWordBank();
         displayWordBank();
     }
