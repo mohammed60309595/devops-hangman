@@ -235,9 +235,15 @@ function nextRound() {
     gameState.guessedLetters = [];
     gameState.wrongGuesses = 0;
     gameState.gameActive = true;
-    
-    const randomIndex = Math.floor(Math.random() * wordBank.length);
-    gameState.currentWord = wordBank[randomIndex];
+
+    const previousWord = gameState.currentWord;
+    let nextWord = wordBank[Math.floor(Math.random() * wordBank.length)];
+    if (wordBank.length > 1) {
+        while (nextWord === previousWord) {
+            nextWord = wordBank[Math.floor(Math.random() * wordBank.length)];
+        }
+    }
+    gameState.currentWord = nextWord;
     
     document.getElementById('gameStatus').classList.remove('show');
     document.getElementById('gameStatus').className = 'game-status';
