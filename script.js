@@ -5,6 +5,8 @@ const defaultWords = [
     'PIPELINE', 'DOCKER', 'SCRUM', 'KANBAN', 'MERGE'
 ];
 
+const WORD_BANK_STORAGE_KEY = 'devopsWords';
+
 let gameState = {
     player1: { name: '', score: 0 },
     player2: { name: '', score: 0 },
@@ -46,9 +48,15 @@ function switchTab(tabName) {
 }
 
 function loadWordBank() {
-    const stored = localStorage.getItem('wordBank');
+    const stored = localStorage.getItem(WORD_BANK_STORAGE_KEY);
+    const legacyStored = localStorage.getItem('wordBank');
+
     if (stored) {
         wordBank = JSON.parse(stored);
+    } else if (legacyStored) {
+        wordBank = JSON.parse(legacyStored);
+        saveWordBank();
+        localStorage.removeItem('wordBank');
     } else {
         wordBank = [...defaultWords];
         saveWordBank();
@@ -57,7 +65,7 @@ function loadWordBank() {
 }
 
 function saveWordBank() {
-    localStorage.setItem('devopsWords', JSON.stringify(wordBank));
+    localStorage.setItem(WORD_BANK_STORAGE_KEY, JSON.stringify(wordBank));
 }
 
 function displayWordBank() {
