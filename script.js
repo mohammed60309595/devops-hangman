@@ -35,6 +35,11 @@ function toggleTheme() {
 }
 
 function switchTab(tabName) {
+    if (tabName === 'wordbank' && gameState.gameActive) {
+        alert('Word Bank is locked during active gameplay.');
+        return;
+    }
+
     const tabs = document.querySelectorAll('.tab-content');
     tabs.forEach(tab => tab.classList.remove('active'));
     
