@@ -135,9 +135,20 @@ function generateKeyboard() {
 function startGame() {
     const p1Name = document.getElementById('player1Name').value.trim();
     const p2Name = document.getElementById('player2Name').value.trim();
+
+    if (!p1Name || !p2Name) {
+        alert('Please enter both player names.');
+        return;
+    }
+
+    if (p1Name.toUpperCase() === p2Name.toUpperCase()) {
+        alert('Player names must be different.');
+        return;
+    }
     
-    gameState.player1.name = p1Name || 'Player 1';
-    gameState.player2.name = p2Name || 'Player 2';
+    gameState.player1.name = p1Name;
+    gameState.player2.name = p2Name;
+    gameState.currentPlayer = 1;
     
     document.getElementById('player1Display').textContent = gameState.player1.name;
     document.getElementById('player2Display').textContent = gameState.player2.name;
